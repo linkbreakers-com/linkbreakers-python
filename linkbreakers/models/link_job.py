@@ -41,26 +41,6 @@ class LinkJob(BaseModel):
     type: Optional[StrictStr] = Field(default=None, description="What the job does.   - LINK_JOB_TYPE_UNSPECIFIED: Not set.  - LINK_JOB_TYPE_BULK_CREATE: Creates a batch of links (POST /v1/links/bulk/jobs).")
     __properties: ClassVar[List[str]] = ["completedAt", "createdAt", "error", "id", "itemCount", "linksBulkCreate", "status", "statusUrl", "type"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['LINK_JOB_STATUS_UNSPECIFIED', 'LINK_JOB_STATUS_PENDING', 'LINK_JOB_STATUS_RUNNING', 'LINK_JOB_STATUS_SUCCEEDED', 'LINK_JOB_STATUS_FAILED']):
-            raise ValueError("must be one of enum values ('LINK_JOB_STATUS_UNSPECIFIED', 'LINK_JOB_STATUS_PENDING', 'LINK_JOB_STATUS_RUNNING', 'LINK_JOB_STATUS_SUCCEEDED', 'LINK_JOB_STATUS_FAILED')")
-        return value
-
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['LINK_JOB_TYPE_UNSPECIFIED', 'LINK_JOB_TYPE_BULK_CREATE']):
-            raise ValueError("must be one of enum values ('LINK_JOB_TYPE_UNSPECIFIED', 'LINK_JOB_TYPE_BULK_CREATE')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

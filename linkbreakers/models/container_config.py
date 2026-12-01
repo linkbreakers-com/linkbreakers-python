@@ -36,26 +36,6 @@ class ContainerConfig(BaseModel):
     variant: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["backgroundColor", "borderColor", "borderSize", "borderStyle", "opacity", "variant"]
 
-    @field_validator('border_style')
-    def border_style_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['PAGE_THEME_BORDER_STYLE_UNSPECIFIED', 'PAGE_THEME_BORDER_STYLE_SOLID', 'PAGE_THEME_BORDER_STYLE_DASHED', 'PAGE_THEME_BORDER_STYLE_DOTTED', 'PAGE_THEME_BORDER_STYLE_DOUBLE', 'PAGE_THEME_BORDER_STYLE_GROOVE', 'PAGE_THEME_BORDER_STYLE_RIDGE']):
-            raise ValueError("must be one of enum values ('PAGE_THEME_BORDER_STYLE_UNSPECIFIED', 'PAGE_THEME_BORDER_STYLE_SOLID', 'PAGE_THEME_BORDER_STYLE_DASHED', 'PAGE_THEME_BORDER_STYLE_DOTTED', 'PAGE_THEME_BORDER_STYLE_DOUBLE', 'PAGE_THEME_BORDER_STYLE_GROOVE', 'PAGE_THEME_BORDER_STYLE_RIDGE')")
-        return value
-
-    @field_validator('variant')
-    def variant_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['PAGE_THEME_CONTAINER_VARIANT_UNSPECIFIED', 'PAGE_THEME_CONTAINER_VARIANT_ROUNDED', 'PAGE_THEME_CONTAINER_VARIANT_SQUARE']):
-            raise ValueError("must be one of enum values ('PAGE_THEME_CONTAINER_VARIANT_UNSPECIFIED', 'PAGE_THEME_CONTAINER_VARIANT_ROUNDED', 'PAGE_THEME_CONTAINER_VARIANT_SQUARE')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

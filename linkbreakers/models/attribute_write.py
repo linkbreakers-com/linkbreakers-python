@@ -33,26 +33,6 @@ class AttributeWrite(BaseModel):
     value: Optional[StrictStr] = Field(default=None, description="Literal text, or a template filled in when the visitor goes through the step: {{now}}, {{link.name}}, {{link.metadata.<key>}}, and on MULTI_LINK steps {{choice.label}} and {{choice.id}} for the button tapped. A write whose value comes out empty is skipped.")
     __properties: ClassVar[List[str]] = ["key", "mode", "type", "value"]
 
-    @field_validator('mode')
-    def mode_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['ATTRIBUTE_WRITE_MODE_UNSPECIFIED', 'ATTRIBUTE_WRITE_MODE_SET', 'ATTRIBUTE_WRITE_MODE_SET_ONCE']):
-            raise ValueError("must be one of enum values ('ATTRIBUTE_WRITE_MODE_UNSPECIFIED', 'ATTRIBUTE_WRITE_MODE_SET', 'ATTRIBUTE_WRITE_MODE_SET_ONCE')")
-        return value
-
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['VISITOR_ATTRIBUTE_TYPE_UNSPECIFIED', 'VISITOR_ATTRIBUTE_TYPE_STRING', 'VISITOR_ATTRIBUTE_TYPE_NUMBER', 'VISITOR_ATTRIBUTE_TYPE_BOOLEAN', 'VISITOR_ATTRIBUTE_TYPE_DATE', 'VISITOR_ATTRIBUTE_TYPE_ENUM']):
-            raise ValueError("must be one of enum values ('VISITOR_ATTRIBUTE_TYPE_UNSPECIFIED', 'VISITOR_ATTRIBUTE_TYPE_STRING', 'VISITOR_ATTRIBUTE_TYPE_NUMBER', 'VISITOR_ATTRIBUTE_TYPE_BOOLEAN', 'VISITOR_ATTRIBUTE_TYPE_DATE', 'VISITOR_ATTRIBUTE_TYPE_ENUM')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

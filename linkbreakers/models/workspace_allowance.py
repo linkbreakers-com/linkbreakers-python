@@ -47,26 +47,6 @@ class WorkspaceAllowance(BaseModel):
     used_bytes: Optional[StrictInt] = Field(default=None, description="Media storage only: the bytes the workspace's media holds, exact. used is the same figure in megabytes, rounded up. Absent for other limits.", alias="usedBytes")
     __properties: ClassVar[List[str]] = ["cheapestActionCost", "cycleEndAt", "cycleStartAt", "key", "kind", "limit", "limitBytes", "lockedCount", "lockedTotalCount", "noticeDismissed", "reached", "recordedCount", "remaining", "resetsOn", "used", "usedBytes"]
 
-    @field_validator('key')
-    def key_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['PLAN_LIMIT_KEY_UNSPECIFIED', 'PLAN_LIMIT_KEY_CUSTOM_DOMAINS', 'PLAN_LIMIT_KEY_TEAM_MEMBERS', 'PLAN_LIMIT_KEY_PLATFORM_CREDITS', 'PLAN_LIMIT_KEY_TRACKED_VISITS', 'PLAN_LIMIT_KEY_PUBLIC_API_CALLS', 'PLAN_LIMIT_KEY_WEBHOOKS', 'PLAN_LIMIT_KEY_ASSISTANT_MESSAGES_PER_MINUTE', 'PLAN_LIMIT_KEY_LINKS_INCLUDED', 'PLAN_LIMIT_KEY_MEDIA_STORAGE_MB']):
-            raise ValueError("must be one of enum values ('PLAN_LIMIT_KEY_UNSPECIFIED', 'PLAN_LIMIT_KEY_CUSTOM_DOMAINS', 'PLAN_LIMIT_KEY_TEAM_MEMBERS', 'PLAN_LIMIT_KEY_PLATFORM_CREDITS', 'PLAN_LIMIT_KEY_TRACKED_VISITS', 'PLAN_LIMIT_KEY_PUBLIC_API_CALLS', 'PLAN_LIMIT_KEY_WEBHOOKS', 'PLAN_LIMIT_KEY_ASSISTANT_MESSAGES_PER_MINUTE', 'PLAN_LIMIT_KEY_LINKS_INCLUDED', 'PLAN_LIMIT_KEY_MEDIA_STORAGE_MB')")
-        return value
-
-    @field_validator('kind')
-    def kind_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['PLAN_LIMIT_KIND_UNSPECIFIED', 'PLAN_LIMIT_KIND_TOTAL', 'PLAN_LIMIT_KIND_MONTHLY', 'PLAN_LIMIT_KIND_PER_MINUTE', 'PLAN_LIMIT_KIND_UNLIMITED', 'PLAN_LIMIT_KIND_METERED']):
-            raise ValueError("must be one of enum values ('PLAN_LIMIT_KIND_UNSPECIFIED', 'PLAN_LIMIT_KIND_TOTAL', 'PLAN_LIMIT_KIND_MONTHLY', 'PLAN_LIMIT_KIND_PER_MINUTE', 'PLAN_LIMIT_KIND_UNLIMITED', 'PLAN_LIMIT_KIND_METERED')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

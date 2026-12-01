@@ -52,26 +52,6 @@ class Workspace(BaseModel):
     website: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["country", "createdAt", "description", "digestFrequency", "enforceMfa", "enrollRequestedAt", "faq", "id", "inactiveSince", "linkSettingId", "name", "publishedAt", "shortDescription", "slug", "subscriptionType", "tags", "timezone", "trialEndsAt", "unverifiedPauseAt", "updatedAt", "verifiedAt", "website"]
 
-    @field_validator('digest_frequency')
-    def digest_frequency_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['DIGEST_FREQUENCY_UNSPECIFIED', 'DIGEST_FREQUENCY_NONE', 'DIGEST_FREQUENCY_WEEKLY', 'DIGEST_FREQUENCY_MONTHLY']):
-            raise ValueError("must be one of enum values ('DIGEST_FREQUENCY_UNSPECIFIED', 'DIGEST_FREQUENCY_NONE', 'DIGEST_FREQUENCY_WEEKLY', 'DIGEST_FREQUENCY_MONTHLY')")
-        return value
-
-    @field_validator('subscription_type')
-    def subscription_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['SUBSCRIPTION_TYPE_UNSPECIFIED', 'SUBSCRIPTION_TYPE_FREE_TRIAL', 'SUBSCRIPTION_TYPE_SPONSORED_PRO', 'SUBSCRIPTION_TYPE_PRO_PLAN', 'SUBSCRIPTION_TYPE_ENTERPRISE_PLAN', 'SUBSCRIPTION_TYPE_LIGHT_PLAN', 'SUBSCRIPTION_TYPE_REVIEW_REWARD']):
-            raise ValueError("must be one of enum values ('SUBSCRIPTION_TYPE_UNSPECIFIED', 'SUBSCRIPTION_TYPE_FREE_TRIAL', 'SUBSCRIPTION_TYPE_SPONSORED_PRO', 'SUBSCRIPTION_TYPE_PRO_PLAN', 'SUBSCRIPTION_TYPE_ENTERPRISE_PLAN', 'SUBSCRIPTION_TYPE_LIGHT_PLAN', 'SUBSCRIPTION_TYPE_REVIEW_REWARD')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

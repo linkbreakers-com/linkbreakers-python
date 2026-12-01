@@ -30,16 +30,6 @@ class DismissWorkspaceUsageNoticeRequest(BaseModel):
     key: Optional[StrictStr] = Field(default=None, description="- PLAN_LIMIT_KEY_UNSPECIFIED: Not set  - PLAN_LIMIT_KEY_CUSTOM_DOMAINS: Custom domains connected to the workspace  - PLAN_LIMIT_KEY_TEAM_MEMBERS: Members of the workspace  - PLAN_LIMIT_KEY_PLATFORM_CREDITS: Platform credits, spent by creating links and by AI features  - PLAN_LIMIT_KEY_TRACKED_VISITS: Tracked visits (scans and clicks)  - PLAN_LIMIT_KEY_PUBLIC_API_CALLS: Public API calls  - PLAN_LIMIT_KEY_WEBHOOKS: Webhooks configured in the workspace  - PLAN_LIMIT_KEY_ASSISTANT_MESSAGES_PER_MINUTE: Assistant messages per minute  - PLAN_LIMIT_KEY_LINKS_INCLUDED: Links the monthly platform credits pay for. Links are not capped on their own: each one spends credits.  - PLAN_LIMIT_KEY_MEDIA_STORAGE_MB: Megabytes of uploaded media (media for Open media steps, QR code logos, page theme images) the workspace may hold at once. A standing total: deleting media frees it.")
     __properties: ClassVar[List[str]] = ["key"]
 
-    @field_validator('key')
-    def key_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['PLAN_LIMIT_KEY_UNSPECIFIED', 'PLAN_LIMIT_KEY_CUSTOM_DOMAINS', 'PLAN_LIMIT_KEY_TEAM_MEMBERS', 'PLAN_LIMIT_KEY_PLATFORM_CREDITS', 'PLAN_LIMIT_KEY_TRACKED_VISITS', 'PLAN_LIMIT_KEY_PUBLIC_API_CALLS', 'PLAN_LIMIT_KEY_WEBHOOKS', 'PLAN_LIMIT_KEY_ASSISTANT_MESSAGES_PER_MINUTE', 'PLAN_LIMIT_KEY_LINKS_INCLUDED', 'PLAN_LIMIT_KEY_MEDIA_STORAGE_MB']):
-            raise ValueError("must be one of enum values ('PLAN_LIMIT_KEY_UNSPECIFIED', 'PLAN_LIMIT_KEY_CUSTOM_DOMAINS', 'PLAN_LIMIT_KEY_TEAM_MEMBERS', 'PLAN_LIMIT_KEY_PLATFORM_CREDITS', 'PLAN_LIMIT_KEY_TRACKED_VISITS', 'PLAN_LIMIT_KEY_PUBLIC_API_CALLS', 'PLAN_LIMIT_KEY_WEBHOOKS', 'PLAN_LIMIT_KEY_ASSISTANT_MESSAGES_PER_MINUTE', 'PLAN_LIMIT_KEY_LINKS_INCLUDED', 'PLAN_LIMIT_KEY_MEDIA_STORAGE_MB')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

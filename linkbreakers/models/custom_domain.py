@@ -46,16 +46,6 @@ class CustomDomain(BaseModel):
     workspace_id: Optional[StrictStr] = Field(default=None, alias="workspaceId")
     __properties: ClassVar[List[str]] = ["activatedAt", "certificateExpiresAt", "cloudflareHostnameStatus", "cloudflareSslStatus", "createdAt", "id", "lastCheckedAt", "lastError", "linkCount", "name", "rootDestination", "scheduledDeletionAt", "status", "statusChangedAt", "updatedAt", "workspaceId"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['STATUS_UNSPECIFIED', 'STATUS_INACTIVE', 'STATUS_DOMAIN_PENDING', 'STATUS_VERIFICATION_PENDING', 'STATUS_CERTIFICATE_PENDING', 'STATUS_ACTIVE', 'STATUS_RENEWAL_PENDING', 'STATUS_EXPIRED']):
-            raise ValueError("must be one of enum values ('STATUS_UNSPECIFIED', 'STATUS_INACTIVE', 'STATUS_DOMAIN_PENDING', 'STATUS_VERIFICATION_PENDING', 'STATUS_CERTIFICATE_PENDING', 'STATUS_ACTIVE', 'STATUS_RENEWAL_PENDING', 'STATUS_EXPIRED')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

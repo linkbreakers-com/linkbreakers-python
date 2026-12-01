@@ -32,16 +32,6 @@ class DotsOptions(BaseModel):
     type: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["themeColor", "type"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['DOTS_TYPE_UNSPECIFIED', 'DOTS_TYPE_SQUARE', 'DOTS_TYPE_DOTS', 'DOTS_TYPE_BUBBLY_DOTS', 'DOTS_TYPE_CIRCUIT_CHIP', 'DOTS_TYPE_ROUNDED', 'DOTS_TYPE_EXTRA_ROUNDED', 'DOTS_TYPE_CLASSY', 'DOTS_TYPE_CLASSY_ROUNDED', 'DOTS_TYPE_HEXAGON', 'DOTS_TYPE_OCTAGON']):
-            raise ValueError("must be one of enum values ('DOTS_TYPE_UNSPECIFIED', 'DOTS_TYPE_SQUARE', 'DOTS_TYPE_DOTS', 'DOTS_TYPE_BUBBLY_DOTS', 'DOTS_TYPE_CIRCUIT_CHIP', 'DOTS_TYPE_ROUNDED', 'DOTS_TYPE_EXTRA_ROUNDED', 'DOTS_TYPE_CLASSY', 'DOTS_TYPE_CLASSY_ROUNDED', 'DOTS_TYPE_HEXAGON', 'DOTS_TYPE_OCTAGON')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

@@ -48,17 +48,6 @@ class SlackIntegration(BaseModel):
     workspace_id: Optional[StrictStr] = Field(default=None, alias="workspaceId")
     __properties: ClassVar[List[str]] = ["createdAt", "createdBy", "delivery", "failureCount", "id", "lastSentAt", "linkId", "slackChannelId", "slackChannelName", "slackTeamId", "slackTeamName", "status", "successCount", "triggers", "updatedAt", "workspaceId"]
 
-    @field_validator('triggers')
-    def triggers_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        for i in value:
-            if i not in set(['KIND_UNSPECIFIED', 'KIND_ENTRY', 'KIND_EXIT', 'KIND_INTERACTION', 'KIND_CONDITION']):
-                raise ValueError("each list item must be one of ('KIND_UNSPECIFIED', 'KIND_ENTRY', 'KIND_EXIT', 'KIND_INTERACTION', 'KIND_CONDITION')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

@@ -31,16 +31,6 @@ class VisitorAttributeKey(BaseModel):
     type: Optional[StrictStr] = Field(default=None, description="The type most of the key's values were captured as. Reserved fields are STRING.")
     __properties: ClassVar[List[str]] = ["key", "type"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['VISITOR_ATTRIBUTE_TYPE_UNSPECIFIED', 'VISITOR_ATTRIBUTE_TYPE_STRING', 'VISITOR_ATTRIBUTE_TYPE_NUMBER', 'VISITOR_ATTRIBUTE_TYPE_BOOLEAN', 'VISITOR_ATTRIBUTE_TYPE_DATE', 'VISITOR_ATTRIBUTE_TYPE_ENUM']):
-            raise ValueError("must be one of enum values ('VISITOR_ATTRIBUTE_TYPE_UNSPECIFIED', 'VISITOR_ATTRIBUTE_TYPE_STRING', 'VISITOR_ATTRIBUTE_TYPE_NUMBER', 'VISITOR_ATTRIBUTE_TYPE_BOOLEAN', 'VISITOR_ATTRIBUTE_TYPE_DATE', 'VISITOR_ATTRIBUTE_TYPE_ENUM')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

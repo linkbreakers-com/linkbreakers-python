@@ -68,36 +68,6 @@ class Device(BaseModel):
     user_agent: Optional[StrictStr] = Field(default=None, alias="userAgent")
     __properties: ClassVar[List[str]] = ["asn", "browserLanguage", "browserName", "browserVersion", "city", "country", "createdAt", "deviceActor", "deviceActorName", "deviceActorOrigin", "deviceBrand", "deviceConcurrency", "deviceMemory", "deviceName", "deviceType", "gpu", "id", "inAppBrowser", "inAppBrowserDetails", "inAppBrowserVersion", "ipAddress", "isp", "lastUsedAt", "networkBandwidth", "networkConnection", "networkRtt", "platformName", "platformVersion", "region", "screenHeight", "screenRatio", "screenWidth", "state", "timezone", "touchScreen", "updatedAt", "userAgent"]
 
-    @field_validator('device_actor')
-    def device_actor_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['DEVICE_ACTOR_UNSPECIFIED', 'DEVICE_ACTOR_HUMAN', 'DEVICE_ACTOR_BOT', 'DEVICE_ACTOR_AGENT', 'DEVICE_ACTOR_UNKNOWN', 'DEVICE_ACTOR_AUTOMATED']):
-            raise ValueError("must be one of enum values ('DEVICE_ACTOR_UNSPECIFIED', 'DEVICE_ACTOR_HUMAN', 'DEVICE_ACTOR_BOT', 'DEVICE_ACTOR_AGENT', 'DEVICE_ACTOR_UNKNOWN', 'DEVICE_ACTOR_AUTOMATED')")
-        return value
-
-    @field_validator('device_type')
-    def device_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['DEVICE_TYPE_UNSPECIFIED', 'DEVICE_TYPE_NATIVE', 'DEVICE_TYPE_MOBILE', 'DEVICE_TYPE_TABLET', 'DEVICE_TYPE_DESKTOP', 'DEVICE_TYPE_UNKNOWN']):
-            raise ValueError("must be one of enum values ('DEVICE_TYPE_UNSPECIFIED', 'DEVICE_TYPE_NATIVE', 'DEVICE_TYPE_MOBILE', 'DEVICE_TYPE_TABLET', 'DEVICE_TYPE_DESKTOP', 'DEVICE_TYPE_UNKNOWN')")
-        return value
-
-    @field_validator('in_app_browser')
-    def in_app_browser_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['IN_APP_BROWSER_UNSPECIFIED', 'IN_APP_BROWSER_NONE', 'IN_APP_BROWSER_INSTAGRAM', 'IN_APP_BROWSER_FACEBOOK', 'IN_APP_BROWSER_MESSENGER', 'IN_APP_BROWSER_THREADS', 'IN_APP_BROWSER_TIKTOK', 'IN_APP_BROWSER_SNAPCHAT', 'IN_APP_BROWSER_LINKEDIN', 'IN_APP_BROWSER_PINTEREST', 'IN_APP_BROWSER_X', 'IN_APP_BROWSER_WECHAT', 'IN_APP_BROWSER_LINE', 'IN_APP_BROWSER_GOOGLE_APP', 'IN_APP_BROWSER_OTHER']):
-            raise ValueError("must be one of enum values ('IN_APP_BROWSER_UNSPECIFIED', 'IN_APP_BROWSER_NONE', 'IN_APP_BROWSER_INSTAGRAM', 'IN_APP_BROWSER_FACEBOOK', 'IN_APP_BROWSER_MESSENGER', 'IN_APP_BROWSER_THREADS', 'IN_APP_BROWSER_TIKTOK', 'IN_APP_BROWSER_SNAPCHAT', 'IN_APP_BROWSER_LINKEDIN', 'IN_APP_BROWSER_PINTEREST', 'IN_APP_BROWSER_X', 'IN_APP_BROWSER_WECHAT', 'IN_APP_BROWSER_LINE', 'IN_APP_BROWSER_GOOGLE_APP', 'IN_APP_BROWSER_OTHER')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

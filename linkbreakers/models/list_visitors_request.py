@@ -41,26 +41,6 @@ class ListVisitorsRequest(BaseModel):
     sort_field: Optional[VisitorSortField] = Field(default=None, description="Field to sort by. Defaults to createdAt (newest first).", alias="sortField")
     __properties: ClassVar[List[str]] = ["attributeFilters", "email", "include", "linkId", "pageSize", "pageToken", "responseFormat", "search", "sortDirection", "sortField"]
 
-    @field_validator('response_format')
-    def response_format_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['RESPONSE_FORMAT_UNSPECIFIED', 'RESPONSE_FORMAT_JSON', 'RESPONSE_FORMAT_CSV']):
-            raise ValueError("must be one of enum values ('RESPONSE_FORMAT_UNSPECIFIED', 'RESPONSE_FORMAT_JSON', 'RESPONSE_FORMAT_CSV')")
-        return value
-
-    @field_validator('sort_direction')
-    def sort_direction_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['SORT_DIRECTION_UNSPECIFIED', 'SORT_DIRECTION_ASC', 'SORT_DIRECTION_DESC']):
-            raise ValueError("must be one of enum values ('SORT_DIRECTION_UNSPECIFIED', 'SORT_DIRECTION_ASC', 'SORT_DIRECTION_DESC')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

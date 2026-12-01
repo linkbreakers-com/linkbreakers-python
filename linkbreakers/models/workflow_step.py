@@ -54,36 +54,6 @@ class WorkflowStep(BaseModel):
     updated_at: Optional[datetime] = Field(default=None, alias="updatedAt")
     __properties: ClassVar[List[str]] = ["attributeCapture", "backButton", "backButtonAvailable", "branches", "canvasPosition", "childStepIds", "createdAt", "eventAction", "id", "kind", "linkId", "media", "nextCanGoBack", "nodeType", "parentStepIds", "payload", "rendersPage", "updatedAt"]
 
-    @field_validator('event_action')
-    def event_action_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['EVENT_ACTION_UNSPECIFIED', 'EVENT_ACTION_CLIENT_REDIRECT', 'EVENT_ACTION_LINK_VISIT', 'EVENT_ACTION_PASSWORD_VERIFY', 'EVENT_ACTION_FORM_SUBMIT', 'EVENT_ACTION_CONTACT_CARD', 'EVENT_ACTION_MULTI_LINK', 'EVENT_ACTION_VISIT_TYPE_CONDITION', 'EVENT_ACTION_COUNTRY_CONDITION', 'EVENT_ACTION_DAY_OF_WEEK_CONDITION', 'EVENT_ACTION_TIME_OF_DAY_CONDITION', 'EVENT_ACTION_DAY_OF_MONTH_CONDITION', 'EVENT_ACTION_SPECIFIC_DATE_CONDITION', 'EVENT_ACTION_SOCIAL_LINKS_PAGE', 'EVENT_ACTION_DEVICE_TYPE_CONDITION', 'EVENT_ACTION_DEVICE_PLATFORM_CONDITION', 'EVENT_ACTION_DEVICE_BROWSER_CONDITION', 'EVENT_ACTION_DEVICE_BRAND_CONDITION', 'EVENT_ACTION_DEVICE_ACTOR_CONDITION', 'EVENT_ACTION_VISITOR_DATA_CONDITION', 'EVENT_ACTION_THANK_YOU_PAGE', 'EVENT_ACTION_MESSAGE_PAGE', 'EVENT_ACTION_OPEN_MEDIA', 'EVENT_ACTION_LOCATION_REQUEST', 'EVENT_ACTION_LANGUAGE_CONDITION', 'EVENT_ACTION_CHAT_BOT', 'EVENT_ACTION_TRAFFIC_SPLIT']):
-            raise ValueError("must be one of enum values ('EVENT_ACTION_UNSPECIFIED', 'EVENT_ACTION_CLIENT_REDIRECT', 'EVENT_ACTION_LINK_VISIT', 'EVENT_ACTION_PASSWORD_VERIFY', 'EVENT_ACTION_FORM_SUBMIT', 'EVENT_ACTION_CONTACT_CARD', 'EVENT_ACTION_MULTI_LINK', 'EVENT_ACTION_VISIT_TYPE_CONDITION', 'EVENT_ACTION_COUNTRY_CONDITION', 'EVENT_ACTION_DAY_OF_WEEK_CONDITION', 'EVENT_ACTION_TIME_OF_DAY_CONDITION', 'EVENT_ACTION_DAY_OF_MONTH_CONDITION', 'EVENT_ACTION_SPECIFIC_DATE_CONDITION', 'EVENT_ACTION_SOCIAL_LINKS_PAGE', 'EVENT_ACTION_DEVICE_TYPE_CONDITION', 'EVENT_ACTION_DEVICE_PLATFORM_CONDITION', 'EVENT_ACTION_DEVICE_BROWSER_CONDITION', 'EVENT_ACTION_DEVICE_BRAND_CONDITION', 'EVENT_ACTION_DEVICE_ACTOR_CONDITION', 'EVENT_ACTION_VISITOR_DATA_CONDITION', 'EVENT_ACTION_THANK_YOU_PAGE', 'EVENT_ACTION_MESSAGE_PAGE', 'EVENT_ACTION_OPEN_MEDIA', 'EVENT_ACTION_LOCATION_REQUEST', 'EVENT_ACTION_LANGUAGE_CONDITION', 'EVENT_ACTION_CHAT_BOT', 'EVENT_ACTION_TRAFFIC_SPLIT')")
-        return value
-
-    @field_validator('kind')
-    def kind_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['KIND_UNSPECIFIED', 'KIND_ENTRY', 'KIND_EXIT', 'KIND_INTERACTION', 'KIND_CONDITION']):
-            raise ValueError("must be one of enum values ('KIND_UNSPECIFIED', 'KIND_ENTRY', 'KIND_EXIT', 'KIND_INTERACTION', 'KIND_CONDITION')")
-        return value
-
-    @field_validator('node_type')
-    def node_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['NODE_TYPE_UNSPECIFIED', 'NODE_TYPE_COMPOSITE', 'NODE_TYPE_ATOMIC']):
-            raise ValueError("must be one of enum values ('NODE_TYPE_UNSPECIFIED', 'NODE_TYPE_COMPOSITE', 'NODE_TYPE_ATOMIC')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

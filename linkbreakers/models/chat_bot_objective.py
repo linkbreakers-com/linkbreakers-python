@@ -36,16 +36,6 @@ class ChatBotObjective(BaseModel):
     type: Optional[StrictStr] = Field(default=None, description="Kind of value, which decides how the answer is checked and stored. FORM_FIELD_TYPE_CONSENT asks for marketing consent: key $marketingConsent, granted or denied as the agent judges the visitor's reply, whatever their words, and each answer kept as proof with the question asked and the reply.  - FORM_FIELD_TYPE_UNSPECIFIED: Form field type not specified  - FORM_FIELD_TYPE_CONSENT: A checkbox where the visitor agrees to the workspace's marketing, in the workspace's own words (the label), never pre-ticked. Its key is always $marketingConsent: granted when ticked, denied when not, and each answer is kept as proof (who, the wording, where, when). Integrations subscribe only visitors who granted it; a visitor data condition can route on it. As a chat bot objective, the agent asks it as a yes or no question instead.")
     __properties: ClassVar[List[str]] = ["explanation", "key", "label", "options", "required", "type"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['FORM_FIELD_TYPE_UNSPECIFIED', 'FORM_FIELD_TYPE_TEXT', 'FORM_FIELD_TYPE_EMAIL', 'FORM_FIELD_TYPE_PHONE', 'FORM_FIELD_TYPE_TEXTAREA', 'FORM_FIELD_TYPE_RADIO', 'FORM_FIELD_TYPE_CHECKBOX', 'FORM_FIELD_TYPE_DROPDOWN', 'FORM_FIELD_TYPE_NUMBER', 'FORM_FIELD_TYPE_DATE', 'FORM_FIELD_TYPE_RATING', 'FORM_FIELD_TYPE_CONSENT']):
-            raise ValueError("must be one of enum values ('FORM_FIELD_TYPE_UNSPECIFIED', 'FORM_FIELD_TYPE_TEXT', 'FORM_FIELD_TYPE_EMAIL', 'FORM_FIELD_TYPE_PHONE', 'FORM_FIELD_TYPE_TEXTAREA', 'FORM_FIELD_TYPE_RADIO', 'FORM_FIELD_TYPE_CHECKBOX', 'FORM_FIELD_TYPE_DROPDOWN', 'FORM_FIELD_TYPE_NUMBER', 'FORM_FIELD_TYPE_DATE', 'FORM_FIELD_TYPE_RATING', 'FORM_FIELD_TYPE_CONSENT')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

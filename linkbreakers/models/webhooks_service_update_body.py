@@ -39,17 +39,6 @@ class WebhooksServiceUpdateBody(BaseModel):
     triggers: Optional[List[StrictStr]] = Field(default=None, description="Filter webhook notifications by workflow step kinds. Only workflow steps matching these kinds will trigger webhook notifications: KIND_ENTRY sends visit.entered, KIND_INTERACTION visit.interacted, KIND_CONDITION visit.routed and KIND_EXIT visit.exited. If empty, all workflow step kinds will trigger notifications.")
     __properties: ClassVar[List[str]] = ["delivery", "endpointUrl", "linkId", "name", "source", "status", "triggers"]
 
-    @field_validator('triggers')
-    def triggers_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        for i in value:
-            if i not in set(['KIND_UNSPECIFIED', 'KIND_ENTRY', 'KIND_EXIT', 'KIND_INTERACTION', 'KIND_CONDITION']):
-                raise ValueError("each list item must be one of ('KIND_UNSPECIFIED', 'KIND_ENTRY', 'KIND_EXIT', 'KIND_INTERACTION', 'KIND_CONDITION')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

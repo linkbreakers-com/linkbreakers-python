@@ -33,16 +33,6 @@ class DeviceActorConditionOption(BaseModel):
     value: Optional[StrictStr] = Field(default=None, description="Actor to match.")
     __properties: ClassVar[List[str]] = ["id", "name", "nextStepId", "value"]
 
-    @field_validator('value')
-    def value_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['DEVICE_ACTOR_CONDITION_VALUE_UNSPECIFIED', 'DEVICE_ACTOR_CONDITION_VALUE_HUMAN', 'DEVICE_ACTOR_CONDITION_VALUE_BOT', 'DEVICE_ACTOR_CONDITION_VALUE_AGENT', 'DEVICE_ACTOR_CONDITION_VALUE_UNKNOWN', 'DEVICE_ACTOR_CONDITION_VALUE_AUTOMATED']):
-            raise ValueError("must be one of enum values ('DEVICE_ACTOR_CONDITION_VALUE_UNSPECIFIED', 'DEVICE_ACTOR_CONDITION_VALUE_HUMAN', 'DEVICE_ACTOR_CONDITION_VALUE_BOT', 'DEVICE_ACTOR_CONDITION_VALUE_AGENT', 'DEVICE_ACTOR_CONDITION_VALUE_UNKNOWN', 'DEVICE_ACTOR_CONDITION_VALUE_AUTOMATED')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

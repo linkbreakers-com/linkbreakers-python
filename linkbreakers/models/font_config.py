@@ -36,16 +36,6 @@ class FontConfig(BaseModel):
     italic: Optional[StrictBool] = None
     __properties: ClassVar[List[str]] = ["bold", "color", "family", "familyStack", "fontSize", "italic"]
 
-    @field_validator('family')
-    def family_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['PAGE_THEME_FONT_FAMILY_UNSPECIFIED', 'PAGE_THEME_FONT_FAMILY_DEFAULT', 'PAGE_THEME_FONT_FAMILY_ARIAL', 'PAGE_THEME_FONT_FAMILY_HELVETICA', 'PAGE_THEME_FONT_FAMILY_VERDANA', 'PAGE_THEME_FONT_FAMILY_GEORGIA', 'PAGE_THEME_FONT_FAMILY_TIMES_NEW_ROMAN', 'PAGE_THEME_FONT_FAMILY_COURIER_NEW']):
-            raise ValueError("must be one of enum values ('PAGE_THEME_FONT_FAMILY_UNSPECIFIED', 'PAGE_THEME_FONT_FAMILY_DEFAULT', 'PAGE_THEME_FONT_FAMILY_ARIAL', 'PAGE_THEME_FONT_FAMILY_HELVETICA', 'PAGE_THEME_FONT_FAMILY_VERDANA', 'PAGE_THEME_FONT_FAMILY_GEORGIA', 'PAGE_THEME_FONT_FAMILY_TIMES_NEW_ROMAN', 'PAGE_THEME_FONT_FAMILY_COURIER_NEW')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

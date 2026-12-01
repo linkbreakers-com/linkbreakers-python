@@ -32,16 +32,6 @@ class CornersSquareOptions(BaseModel):
     type: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["themeColor", "type"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['CORNERS_SQUARE_TYPE_UNSPECIFIED', 'CORNERS_SQUARE_TYPE_DOT', 'CORNERS_SQUARE_TYPE_SQUARE', 'CORNERS_SQUARE_TYPE_EXTRA_ROUNDED', 'CORNERS_SQUARE_TYPE_HEXAGON', 'CORNERS_SQUARE_TYPE_OCTAGON', 'CORNERS_SQUARE_TYPE_LEAF']):
-            raise ValueError("must be one of enum values ('CORNERS_SQUARE_TYPE_UNSPECIFIED', 'CORNERS_SQUARE_TYPE_DOT', 'CORNERS_SQUARE_TYPE_SQUARE', 'CORNERS_SQUARE_TYPE_EXTRA_ROUNDED', 'CORNERS_SQUARE_TYPE_HEXAGON', 'CORNERS_SQUARE_TYPE_OCTAGON', 'CORNERS_SQUARE_TYPE_LEAF')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

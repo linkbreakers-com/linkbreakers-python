@@ -32,13 +32,6 @@ class PageThemeElementStyleOverride(BaseModel):
     style: Optional[PageThemeElementStyle] = Field(default=None, description="Its look. Empty, on an update, returns the job to what it follows.")
     __properties: ClassVar[List[str]] = ["job", "style"]
 
-    @field_validator('job')
-    def job_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['PAGE_THEME_ELEMENT_JOB_UNSPECIFIED', 'PAGE_THEME_ELEMENT_JOB_SURFACE', 'PAGE_THEME_ELEMENT_JOB_SELECTED', 'PAGE_THEME_ELEMENT_JOB_ACTION', 'PAGE_THEME_ELEMENT_JOB_QUIET']):
-            raise ValueError("must be one of enum values ('PAGE_THEME_ELEMENT_JOB_UNSPECIFIED', 'PAGE_THEME_ELEMENT_JOB_SURFACE', 'PAGE_THEME_ELEMENT_JOB_SELECTED', 'PAGE_THEME_ELEMENT_JOB_ACTION', 'PAGE_THEME_ELEMENT_JOB_QUIET')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

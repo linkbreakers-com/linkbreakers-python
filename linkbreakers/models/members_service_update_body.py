@@ -34,16 +34,6 @@ class MembersServiceUpdateBody(BaseModel):
     role: Optional[StrictStr] = Field(default=None, description="New role: `ROLE_ADMIN` (manages links, members, settings and billing) or `ROLE_VIEWER` (reads only). Left out, the role stays as it is. Any other role fails with `MEMBER_ROLE_NOT_ALLOWED`.   - ROLE_UNSPECIFIED: Not set.  - ROLE_VIEWER: Reads links, analytics and settings, and changes nothing.  - ROLE_ADMIN: Manages links, members, settings and billing.  - ROLE_TECH: Reserved for Linkbreakers staff. It cannot be given through the API.")
     __properties: ClassVar[List[str]] = ["displayLanguage", "email", "firstName", "lastName", "role"]
 
-    @field_validator('role')
-    def role_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['ROLE_UNSPECIFIED', 'ROLE_VIEWER', 'ROLE_ADMIN', 'ROLE_TECH']):
-            raise ValueError("must be one of enum values ('ROLE_UNSPECIFIED', 'ROLE_VIEWER', 'ROLE_ADMIN', 'ROLE_TECH')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

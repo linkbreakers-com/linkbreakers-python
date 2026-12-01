@@ -37,27 +37,6 @@ class IntegrationDelivery(BaseModel):
     visitor_data: Optional[StrictStr] = Field(default=None, description="What: how much of what is known about the visitor it sends.   - INTEGRATION_VISITOR_DATA_NONE: Only the visit: the link, the step, the device and the place.  - INTEGRATION_VISITOR_DATA_ALL: The visit, and every attribute known about the visitor.  - INTEGRATION_VISITOR_DATA_SELECTED: The visit, and only the attributes named in visitorAttributeKeys.", alias="visitorData")
     __properties: ClassVar[List[str]] = ["directoryIds", "linkIds", "moments", "stepIds", "tagIds", "targetsGone", "visitorAttributeKeys", "visitorData"]
 
-    @field_validator('moments')
-    def moments_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        for i in value:
-            if i not in set(['KIND_UNSPECIFIED', 'KIND_ENTRY', 'KIND_EXIT', 'KIND_INTERACTION', 'KIND_CONDITION']):
-                raise ValueError("each list item must be one of ('KIND_UNSPECIFIED', 'KIND_ENTRY', 'KIND_EXIT', 'KIND_INTERACTION', 'KIND_CONDITION')")
-        return value
-
-    @field_validator('visitor_data')
-    def visitor_data_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['INTEGRATION_VISITOR_DATA_UNSPECIFIED', 'INTEGRATION_VISITOR_DATA_NONE', 'INTEGRATION_VISITOR_DATA_ALL', 'INTEGRATION_VISITOR_DATA_SELECTED']):
-            raise ValueError("must be one of enum values ('INTEGRATION_VISITOR_DATA_UNSPECIFIED', 'INTEGRATION_VISITOR_DATA_NONE', 'INTEGRATION_VISITOR_DATA_ALL', 'INTEGRATION_VISITOR_DATA_SELECTED')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

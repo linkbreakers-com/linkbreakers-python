@@ -36,17 +36,6 @@ class LinkIntegration(BaseModel):
     webhook_id: Optional[StrictStr] = Field(default=None, description="The webhook's ID, when `kind` is `LINK_INTEGRATION_KIND_WEBHOOK`. Empty otherwise.", alias="webhookId")
     __properties: ClassVar[List[str]] = ["detail", "kind", "moments", "name", "stepIds", "webhookId"]
 
-    @field_validator('moments')
-    def moments_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        for i in value:
-            if i not in set(['KIND_UNSPECIFIED', 'KIND_ENTRY', 'KIND_EXIT', 'KIND_INTERACTION', 'KIND_CONDITION']):
-                raise ValueError("each list item must be one of ('KIND_UNSPECIFIED', 'KIND_ENTRY', 'KIND_EXIT', 'KIND_INTERACTION', 'KIND_CONDITION')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

@@ -53,16 +53,6 @@ class Media(BaseModel):
     workspace_id: Optional[StrictStr] = Field(default=None, description="The workspace ID the media file belongs to (UUID). Empty for a public QR code logo upload, which belongs to no workspace.", alias="workspaceId")
     __properties: ClassVar[List[str]] = ["createdAt", "fileName", "id", "kind", "mediaType", "mimeType", "references", "sha256", "signedUrl", "size", "status", "updatedAt", "uploadedBy", "uploadedFrom", "usage", "visibility", "workspaceId"]
 
-    @field_validator('kind')
-    def kind_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['KIND_UNSPECIFIED', 'KIND_IMAGE', 'KIND_DOCUMENT', 'KIND_VIDEO']):
-            raise ValueError("must be one of enum values ('KIND_UNSPECIFIED', 'KIND_IMAGE', 'KIND_DOCUMENT', 'KIND_VIDEO')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

@@ -33,13 +33,6 @@ class ThemeColor(BaseModel):
     type: StrictStr
     __properties: ClassVar[List[str]] = ["colors", "direction", "stops", "type"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['THEME_COLOR_TYPE_UNSPECIFIED', 'THEME_COLOR_TYPE_SOLID', 'THEME_COLOR_TYPE_LINEAR', 'THEME_COLOR_TYPE_RADIAL']):
-            raise ValueError("must be one of enum values ('THEME_COLOR_TYPE_UNSPECIFIED', 'THEME_COLOR_TYPE_SOLID', 'THEME_COLOR_TYPE_LINEAR', 'THEME_COLOR_TYPE_RADIAL')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

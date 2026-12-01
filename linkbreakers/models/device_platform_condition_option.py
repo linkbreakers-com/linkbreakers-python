@@ -33,16 +33,6 @@ class DevicePlatformConditionOption(BaseModel):
     value: Optional[StrictStr] = Field(default=None, description="Platform / operating system to match.")
     __properties: ClassVar[List[str]] = ["id", "name", "nextStepId", "value"]
 
-    @field_validator('value')
-    def value_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['DEVICE_PLATFORM_CONDITION_VALUE_UNSPECIFIED', 'DEVICE_PLATFORM_CONDITION_VALUE_IOS', 'DEVICE_PLATFORM_CONDITION_VALUE_ANDROID', 'DEVICE_PLATFORM_CONDITION_VALUE_WINDOWS', 'DEVICE_PLATFORM_CONDITION_VALUE_MACOS', 'DEVICE_PLATFORM_CONDITION_VALUE_LINUX', 'DEVICE_PLATFORM_CONDITION_VALUE_CHROMEOS']):
-            raise ValueError("must be one of enum values ('DEVICE_PLATFORM_CONDITION_VALUE_UNSPECIFIED', 'DEVICE_PLATFORM_CONDITION_VALUE_IOS', 'DEVICE_PLATFORM_CONDITION_VALUE_ANDROID', 'DEVICE_PLATFORM_CONDITION_VALUE_WINDOWS', 'DEVICE_PLATFORM_CONDITION_VALUE_MACOS', 'DEVICE_PLATFORM_CONDITION_VALUE_LINUX', 'DEVICE_PLATFORM_CONDITION_VALUE_CHROMEOS')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

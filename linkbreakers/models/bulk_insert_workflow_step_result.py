@@ -37,16 +37,6 @@ class BulkInsertWorkflowStepResult(BaseModel):
     step_id: Optional[StrictStr] = Field(default=None, description="The step inserted, for a link that succeeded.", alias="stepId")
     __properties: ClassVar[List[str]] = ["errorCode", "errorMessage", "issues", "link", "linkId", "status", "stepId"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['BULK_EDIT_STATUS_UNSPECIFIED', 'BULK_EDIT_STATUS_SUCCEEDED', 'BULK_EDIT_STATUS_FAILED']):
-            raise ValueError("must be one of enum values ('BULK_EDIT_STATUS_UNSPECIFIED', 'BULK_EDIT_STATUS_SUCCEEDED', 'BULK_EDIT_STATUS_FAILED')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

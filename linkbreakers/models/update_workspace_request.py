@@ -38,16 +38,6 @@ class UpdateWorkspaceRequest(BaseModel):
     website: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["description", "digestFrequency", "enforceMfa", "faq", "name", "shortDescription", "slug", "tags", "website"]
 
-    @field_validator('digest_frequency')
-    def digest_frequency_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['DIGEST_FREQUENCY_UNSPECIFIED', 'DIGEST_FREQUENCY_NONE', 'DIGEST_FREQUENCY_WEEKLY', 'DIGEST_FREQUENCY_MONTHLY']):
-            raise ValueError("must be one of enum values ('DIGEST_FREQUENCY_UNSPECIFIED', 'DIGEST_FREQUENCY_NONE', 'DIGEST_FREQUENCY_WEEKLY', 'DIGEST_FREQUENCY_MONTHLY')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

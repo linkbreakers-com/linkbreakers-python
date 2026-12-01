@@ -34,16 +34,6 @@ class SocialLinksPayload(BaseModel):
     title: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["description", "displayStyle", "links", "title"]
 
-    @field_validator('display_style')
-    def display_style_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['SOCIAL_LINKS_DISPLAY_STYLE_UNSPECIFIED', 'SOCIAL_LINKS_DISPLAY_STYLE_DETAILED', 'SOCIAL_LINKS_DISPLAY_STYLE_COMPACT']):
-            raise ValueError("must be one of enum values ('SOCIAL_LINKS_DISPLAY_STYLE_UNSPECIFIED', 'SOCIAL_LINKS_DISPLAY_STYLE_DETAILED', 'SOCIAL_LINKS_DISPLAY_STYLE_COMPACT')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

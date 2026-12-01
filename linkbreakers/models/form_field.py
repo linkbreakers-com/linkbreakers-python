@@ -41,16 +41,6 @@ class FormField(BaseModel):
     validation_pattern: Optional[StrictStr] = Field(default=None, alias="validationPattern")
     __properties: ClassVar[List[str]] = ["defaultValue", "helpText", "id", "key", "label", "options", "order", "placeholder", "required", "type", "validationPattern"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['FORM_FIELD_TYPE_UNSPECIFIED', 'FORM_FIELD_TYPE_TEXT', 'FORM_FIELD_TYPE_EMAIL', 'FORM_FIELD_TYPE_PHONE', 'FORM_FIELD_TYPE_TEXTAREA', 'FORM_FIELD_TYPE_RADIO', 'FORM_FIELD_TYPE_CHECKBOX', 'FORM_FIELD_TYPE_DROPDOWN', 'FORM_FIELD_TYPE_NUMBER', 'FORM_FIELD_TYPE_DATE', 'FORM_FIELD_TYPE_RATING', 'FORM_FIELD_TYPE_CONSENT']):
-            raise ValueError("must be one of enum values ('FORM_FIELD_TYPE_UNSPECIFIED', 'FORM_FIELD_TYPE_TEXT', 'FORM_FIELD_TYPE_EMAIL', 'FORM_FIELD_TYPE_PHONE', 'FORM_FIELD_TYPE_TEXTAREA', 'FORM_FIELD_TYPE_RADIO', 'FORM_FIELD_TYPE_CHECKBOX', 'FORM_FIELD_TYPE_DROPDOWN', 'FORM_FIELD_TYPE_NUMBER', 'FORM_FIELD_TYPE_DATE', 'FORM_FIELD_TYPE_RATING', 'FORM_FIELD_TYPE_CONSENT')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

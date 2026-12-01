@@ -46,16 +46,6 @@ class Member(BaseModel):
     workspace_id: Optional[StrictStr] = Field(default=None, alias="workspaceId")
     __properties: ClassVar[List[str]] = ["accessRevokedAt", "createdAt", "displayLanguage", "email", "emailVerifiedAt", "firstName", "id", "lastKnownCountry", "lastKnownIp", "lastKnownLanguage", "lastKnownTimezone", "lastName", "lastSigninAt", "role", "updatedAt", "workspaceId"]
 
-    @field_validator('role')
-    def role_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['ROLE_UNSPECIFIED', 'ROLE_VIEWER', 'ROLE_ADMIN', 'ROLE_TECH']):
-            raise ValueError("must be one of enum values ('ROLE_UNSPECIFIED', 'ROLE_VIEWER', 'ROLE_ADMIN', 'ROLE_TECH')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

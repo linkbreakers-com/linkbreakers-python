@@ -46,26 +46,6 @@ class CreateQrcodeDesignRequest(BaseModel):
     width: Optional[StrictInt] = None
     __properties: ClassVar[List[str]] = ["backgroundOptions", "centralImageMargin", "centralImageMediaId", "centralImageSize", "cornersDotOptions", "cornersSquareOptions", "dotsOptions", "errorCorrectionLevel", "height", "hideBackgroundDots", "outputFileFormat", "shape", "width"]
 
-    @field_validator('output_file_format')
-    def output_file_format_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['OUTPUT_FILE_FORMAT_UNSPECIFIED', 'OUTPUT_FILE_FORMAT_SVG', 'OUTPUT_FILE_FORMAT_PNG', 'OUTPUT_FILE_FORMAT_JPEG', 'OUTPUT_FILE_FORMAT_WEBP']):
-            raise ValueError("must be one of enum values ('OUTPUT_FILE_FORMAT_UNSPECIFIED', 'OUTPUT_FILE_FORMAT_SVG', 'OUTPUT_FILE_FORMAT_PNG', 'OUTPUT_FILE_FORMAT_JPEG', 'OUTPUT_FILE_FORMAT_WEBP')")
-        return value
-
-    @field_validator('shape')
-    def shape_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['SHAPE_UNSPECIFIED', 'SHAPE_SQUARE', 'SHAPE_CIRCLE']):
-            raise ValueError("must be one of enum values ('SHAPE_UNSPECIFIED', 'SHAPE_SQUARE', 'SHAPE_CIRCLE')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

@@ -34,13 +34,6 @@ class MessagePagePayload(BaseModel):
     title: StrictStr
     __properties: ClassVar[List[str]] = ["buttonLabel", "description", "navigationType", "timerSeconds", "title"]
 
-    @field_validator('navigation_type')
-    def navigation_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['MESSAGE_PAGE_NAVIGATION_TYPE_UNSPECIFIED', 'MESSAGE_PAGE_NAVIGATION_TYPE_BUTTON', 'MESSAGE_PAGE_NAVIGATION_TYPE_TIMER']):
-            raise ValueError("must be one of enum values ('MESSAGE_PAGE_NAVIGATION_TYPE_UNSPECIFIED', 'MESSAGE_PAGE_NAVIGATION_TYPE_BUTTON', 'MESSAGE_PAGE_NAVIGATION_TYPE_TIMER')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

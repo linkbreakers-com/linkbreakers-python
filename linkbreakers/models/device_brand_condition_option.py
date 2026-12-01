@@ -33,16 +33,6 @@ class DeviceBrandConditionOption(BaseModel):
     value: Optional[StrictStr] = Field(default=None, description="Hardware brand to match.")
     __properties: ClassVar[List[str]] = ["id", "name", "nextStepId", "value"]
 
-    @field_validator('value')
-    def value_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['DEVICE_BRAND_CONDITION_VALUE_UNSPECIFIED', 'DEVICE_BRAND_CONDITION_VALUE_APPLE', 'DEVICE_BRAND_CONDITION_VALUE_SAMSUNG', 'DEVICE_BRAND_CONDITION_VALUE_GOOGLE', 'DEVICE_BRAND_CONDITION_VALUE_HUAWEI', 'DEVICE_BRAND_CONDITION_VALUE_XIAOMI', 'DEVICE_BRAND_CONDITION_VALUE_ONEPLUS']):
-            raise ValueError("must be one of enum values ('DEVICE_BRAND_CONDITION_VALUE_UNSPECIFIED', 'DEVICE_BRAND_CONDITION_VALUE_APPLE', 'DEVICE_BRAND_CONDITION_VALUE_SAMSUNG', 'DEVICE_BRAND_CONDITION_VALUE_GOOGLE', 'DEVICE_BRAND_CONDITION_VALUE_HUAWEI', 'DEVICE_BRAND_CONDITION_VALUE_XIAOMI', 'DEVICE_BRAND_CONDITION_VALUE_ONEPLUS')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,

@@ -34,16 +34,6 @@ class WorkspaceUsage(BaseModel):
     plan: Optional[StrictStr] = Field(default=None, description="The plan the limits come from. A trial or sponsored workspace reports the plan it is allowed what of.  - PRICING_PLAN_ID_UNSPECIFIED: Not set  - PRICING_PLAN_ID_FREE: Free plan, no payment  - PRICING_PLAN_ID_LIGHT: Light plan  - PRICING_PLAN_ID_PRO: Pro plan. Trials and sponsored workspaces are allowed what Pro allows unless a limit says otherwise.  - PRICING_PLAN_ID_ENTERPRISE: Enterprise plan, billed on usage and priced on request through sales")
     __properties: ClassVar[List[str]] = ["allowances", "limits", "plan"]
 
-    @field_validator('plan')
-    def plan_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['PRICING_PLAN_ID_UNSPECIFIED', 'PRICING_PLAN_ID_FREE', 'PRICING_PLAN_ID_LIGHT', 'PRICING_PLAN_ID_PRO', 'PRICING_PLAN_ID_ENTERPRISE']):
-            raise ValueError("must be one of enum values ('PRICING_PLAN_ID_UNSPECIFIED', 'PRICING_PLAN_ID_FREE', 'PRICING_PLAN_ID_LIGHT', 'PRICING_PLAN_ID_PRO', 'PRICING_PLAN_ID_ENTERPRISE')")
-        return value
-
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,
