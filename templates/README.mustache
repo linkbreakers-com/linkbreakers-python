@@ -195,7 +195,7 @@ with ApiClient(configuration) as api_client:
 ## Features
 
 - ✅ Full type hints and autocompletion support
-- ✅ Python 3.7+ support
+- ✅ Python 3.9+ support
 - ✅ Auto-generated from OpenAPI specification
 - ✅ Automatically updated when API changes
 
