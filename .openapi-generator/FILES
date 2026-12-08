@@ -531,6 +531,11 @@ linkbreakers/models/review_reward_status.py
 linkbreakers/models/role.py
 linkbreakers/models/shape.py
 linkbreakers/models/shared_location.py
+linkbreakers/models/shorten_text_request.py
+linkbreakers/models/shorten_text_response.py
+linkbreakers/models/shorten_text_skip_reason.py
+linkbreakers/models/shorten_text_skipped_url.py
+linkbreakers/models/shortened_text_link.py
 linkbreakers/models/slack_channel.py
 linkbreakers/models/slack_integration.py
 linkbreakers/models/slack_integration_status.py
